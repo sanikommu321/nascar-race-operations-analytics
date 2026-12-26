@@ -25,23 +25,22 @@
   <header><div><h1>Race Operations Analytics</h1><p>Real NASCAR Cup Series driver-race results from the 2023 and 2024 seasons.</p></div><div class="badge">Pipeline quality: PASS</div></header>
   <section class="cards" id="cards"></section>
   <section class="grid">
-    <div class="panel"><h2>Driver performance</h2><table><thead><tr><th>Driver</th><th>Team</th><th>Points</th><th>Avg finish</th><th>Top 5</th></tr></thead><tbody id="drivers"></tbody></table></div>
-    <div class="panel"><h2>Total points among leading drivers</h2><div id="pitstops"></div><div class="note">Finding: William Byron led the 2023–2024 subset with 9,543 total points. Kyle Larson had the strongest top-five rate among these five point leaders at 42.3%.</div></div>
+    <div class="panel"><h2>Driver consistency</h2><table><thead><tr><th>Driver</th><th>Team</th><th>Races</th><th>Avg finish</th><th>Top 5</th></tr></thead><tbody id="drivers"></tbody></table></div>
+    <div class="panel"><h2>Top-five rate (10+ races)</h2><div id="pitstops"></div><div class="note">Finding: Kyle Larson has the highest top-five rate among drivers with at least 10 starts: 42.3% across 71 races. The sample-size filter prevents one-race outliers from dominating the view.</div></div>
   </section>
 </main>
 <script>
 const rows = [
-  {driver:'William Byron',team:'Rick Hendrick',points:9543,finish:11.96,top5:.389,change:-1.74,dnf:.097},
-  {driver:'Christopher Bell',team:'Joe Gibbs',points:9298,finish:12.88,top5:.347,change:-2.46,dnf:.139},
-  {driver:'Denny Hamlin',team:'Joe Gibbs',points:9233,finish:13.13,top5:.361,change:-2.15,dnf:.111},
-  {driver:'Chris Buescher',team:'Jack Roush',points:9093,finish:13.22,top5:.208,change:3.42,dnf:.042},
-  {driver:'Kyle Larson',team:'Rick Hendrick',points:9007,finish:13.79,top5:.423,change:-4.21,dnf:.183}
+  {driver:'Kyle Larson',team:'Rick Hendrick',races:71,finish:13.79,top5:.423},
+  {driver:'William Byron',team:'Rick Hendrick',races:72,finish:11.96,top5:.389},
+  {driver:'Denny Hamlin',team:'Joe Gibbs',races:72,finish:13.13,top5:.361},
+  {driver:'Christopher Bell',team:'Joe Gibbs',races:72,finish:12.88,top5:.347},
+  {driver:'Tyler Reddick',team:'23XI Racing',races:72,finish:14.43,top5:.306}
 ];
-const totalPoints = 9543+9298+9233+9093+9007;
-document.querySelector('#cards').innerHTML = [['Races analyzed','72'],['Driver results','2,676'],['Top points leader','9,543'],['Top-5 leader','42.3%']].map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
-document.querySelector('#drivers').innerHTML = rows.map(r=>`<tr><td>${r.driver}</td><td>${r.team}</td><td>${r.points.toLocaleString()}</td><td>${r.finish.toFixed(2)}</td><td>${(r.top5*100).toFixed(1)}%</td></tr>`).join('');
-const maxPoints = Math.max(...rows.map(r=>r.points));
-document.querySelector('#pitstops').innerHTML = rows.map(r=>`<div class="bar-row"><span>${r.driver}</span><div class="bar"><div class="fill" style="width:${r.points/maxPoints*100}%"></div></div><strong>${r.points.toLocaleString()}</strong></div>`).join('');
+document.querySelector('#cards').innerHTML = [['Races analyzed','72'],['Driver results','2,676'],['Eligible drivers','36'],['Top-5 leader','42.3%']].map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
+document.querySelector('#drivers').innerHTML = rows.map(r=>`<tr><td>${r.driver}</td><td>${r.team}</td><td>${r.races}</td><td>${r.finish.toFixed(2)}</td><td>${(r.top5*100).toFixed(1)}%</td></tr>`).join('');
+const maxRate = Math.max(...rows.map(r=>r.top5));
+document.querySelector('#pitstops').innerHTML = rows.map(r=>`<div class="bar-row"><span>${r.driver}</span><div class="bar"><div class="fill" style="width:${r.top5/maxRate*100}%"></div></div><strong>${(r.top5*100).toFixed(1)}%</strong></div>`).join('');
 </script>
 </body>
 </html>
