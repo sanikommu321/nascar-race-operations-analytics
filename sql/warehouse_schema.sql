@@ -1,8 +1,7 @@
 -- PostgreSQL/Snowflake-compatible conceptual warehouse model.
 create table if not exists dim_driver (
     driver_key integer generated always as identity primary key,
-    driver_id varchar(20) not null unique,
-    driver_name varchar(100) not null
+    driver_name varchar(100) not null unique
 );
 
 create table if not exists dim_team (
@@ -13,7 +12,7 @@ create table if not exists dim_team (
 create table if not exists dim_track (
     track_key integer generated always as identity primary key,
     track_name varchar(150) not null unique,
-    track_type varchar(50) not null
+    surface_code varchar(10) not null
 );
 
 create table if not exists fact_race_results (
@@ -26,13 +25,11 @@ create table if not exists fact_race_results (
     starting_position integer not null,
     finish_position integer not null,
     points numeric(10,2) not null,
-    pit_stop_count integer not null,
-    avg_pit_stop_seconds numeric(10,2) not null,
-    cautions_laps integer not null,
-    scheduled_laps integer not null,
+    laps_completed integer not null,
+    running_status varchar(50) not null,
+    laps_led integer not null,
     position_change integer not null,
-    caution_rate numeric(8,4) not null,
-    operational_alert boolean not null,
+    did_not_finish boolean not null,
     unique (race_id, driver_key)
 );
 
