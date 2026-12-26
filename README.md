@@ -35,7 +35,9 @@ Open `dashboard/index.html` in a browser for a self-contained dashboard preview.
 
 ## Tableau dashboard
 
-Connect Tableau to `outputs/race_operations_summary.csv` and create performance overview, driver consistency, trend, and data-health views. The current analysis finds William Byron led the 2023–2024 subset in total points with 9,543, while Kyle Larson had the highest top-five rate among the top-five point earners at 42.3%.
+Connect Tableau to `outputs/race_operations_summary.csv` and create performance overview, driver consistency, trend, and data-health views. The driver-consistency leaderboard applies a 10-race minimum to avoid misleading rates from tiny samples; among eligible drivers, Kyle Larson has the highest top-five rate at 42.3% across 71 races.
+
+The source `points` column is retained for lineage but is deliberately excluded from the dashboard because historical scoring rules do not necessarily match current official standings.
 
 ## Data model
 
@@ -51,5 +53,5 @@ GitHub Actions runs the pipeline and tests on every push and pull request across
 
 ## Resume-ready description
 
-> Built a Python and SQL race-operations analytics pipeline that validates multi-source race data, applies quality rules, models results in a star schema, and produces Tableau-ready performance and operational reporting outputs.
+> Built a Python and SQL race-operations analytics pipeline that validates a public NASCAR Cup Series race-results dataset, applies quality rules, models results in a star schema, and produces Tableau-ready performance and operational reporting outputs.
 
