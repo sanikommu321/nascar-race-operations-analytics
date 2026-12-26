@@ -1,9 +1,9 @@
--- Dashboard query: driver performance and operational efficiency.
+-- Dashboard query: driver consistency. The 10-race minimum prevents tiny
+-- samples from producing misleading 100% top-five rates.
 select
     d.driver_name,
     t.team_name,
     count(*) as races,
-    sum(f.points) as total_points,
     round(avg(f.finish_position), 2) as average_finish,
     round(avg(case when f.finish_position <= 5 then 1.0 else 0.0 end), 4) as top_five_rate,
     round(avg(f.position_change), 2) as average_position_change,
@@ -13,7 +13,8 @@ from fact_race_results f
 join dim_driver d on d.driver_key = f.driver_key
 join dim_team t on t.team_key = f.team_key
 group by d.driver_name, t.team_name
-order by total_points desc, average_finish asc;
+having count(*) >= 10
+order by top_five_rate desc, average_finish asc;
 
 -- Dashboard query: surface-level reliability review.
 select
