@@ -31,13 +31,12 @@ def transform(df: pd.DataFrame) -> pd.DataFrame:
     return clean
 
 
-def create_summary(df: pd.DataFrame) -> pd.DataFrame:
-    """Create a Tableau-ready driver/team summary."""
+def create_summary(df: pd.DataFrame, min_races: int = 10) -> pd.DataFrame:
+    """Create a Tableau-ready driver/team summary with a minimum sample size."""
     summary = (
         df.groupby(["driver_name", "team"], as_index=False)
         .agg(
             races=("race_id", "nunique"),
-            total_points=("points", "sum"),
             average_finish=("finish_position", "mean"),
             top_five_rate=("finish_position", lambda s: (s <= 5).mean()),
             average_position_change=("position_change", "mean"),
@@ -45,9 +44,10 @@ def create_summary(df: pd.DataFrame) -> pd.DataFrame:
             dnf_rate=("did_not_finish", "mean"),
         )
     )
+    summary = summary[summary["races"] >= min_races].copy()
     for column in ["average_finish", "top_five_rate", "average_position_change", "average_laps_led", "dnf_rate"]:
         summary[column] = summary[column].round(4)
-    return summary.sort_values(["total_points", "average_finish"], ascending=[False, True])
+    return summary.sort_values(["top_five_rate", "average_finish"], ascending=[False, True])
 
 
 def run() -> dict:
