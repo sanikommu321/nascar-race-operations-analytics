@@ -5,16 +5,15 @@
 | `race_id` | Unique race identifier | string |
 | `race_date` | Date of race | date |
 | `track` | Race venue | string |
-| `track_type` | Operational classification of venue | string |
-| `driver_id` | Stable driver identifier | string |
+| `surface_code` | Source surface classification code | string |
 | `starting_position` | Starting position | integer |
 | `finish_position` | Final position | integer |
-| `points` | Championship points earned | numeric |
-| `pit_stop_count` | Number of pit stops | integer |
-| `avg_pit_stop_seconds` | Average pit-stop duration | numeric |
-| `cautions_laps` | Laps run under caution | integer |
-| `scheduled_laps` | Scheduled race laps | integer |
+| `laps_completed` | Laps completed by the driver | integer |
+| `running_status` | Source finishing/running status | string |
+| `laps_led` | Laps led by the driver | integer |
+| `points` | Original championship points earned | numeric |
+| `season` | NASCAR season | integer |
+| `race_number` | Race number within season | integer |
 | `position_change` | Starting position minus finish position | integer |
-| `caution_rate` | Caution laps divided by scheduled laps | decimal |
-| `operational_alert` | True when average pit stop is at least 15 seconds | boolean |
+| `did_not_finish` | True when source status is not `running` | boolean |
 
