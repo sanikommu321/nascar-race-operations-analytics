@@ -11,7 +11,7 @@
 | `laps_completed` | Laps completed by the driver | integer |
 | `running_status` | Source finishing/running status | string |
 | `laps_led` | Laps led by the driver | integer |
-| `points` | Original championship points earned | numeric |
+| `points` | Original points field from the source file; retained for lineage, not presented as an official current NASCAR standings calculation | numeric |
 | `season` | NASCAR season | integer |
 | `race_number` | Race number within season | integer |
 | `position_change` | Starting position minus finish position | integer |
