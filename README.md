@@ -1,6 +1,6 @@
 # NASCAR Race Operations Analytics
 
-A portfolio-ready data pipeline for analyzing race performance and operational efficiency. It demonstrates Python analysis and automation, SQL modeling, ETL, data-quality validation, documentation, Git/GitHub workflow, and dashboard-ready outputs.
+A portfolio-ready data pipeline for analyzing real NASCAR Cup Series race performance. It demonstrates Python analysis and automation, SQL modeling, ETL, data-quality validation, documentation, Git/GitHub workflow, and dashboard-ready outputs.
 
 ## Business question
 
@@ -9,11 +9,11 @@ Which teams and drivers are performing consistently, where are operational anoma
 ## Pipeline
 
 ```text
-sample CSV/API input -> Python validation -> cleaned CSV -> SQL warehouse model -> reporting views -> Tableau
+public NASCAR CSV -> Python validation -> cleaned CSV -> SQL warehouse model -> reporting views -> Tableau
                                       \\-> quality report
 ```
 
-The project runs locally with the included sample data. The extractor is separated from transformation logic so an approved real API can be added later without changing the analytical model.
+The project runs locally with a curated public dataset containing 2,676 real Cup Series driver-race results from the 2023 and 2024 seasons. The source is documented in `docs/public_data_plan.md`; the extractor is separated from transformation logic so the source can be refreshed or replaced without changing the analytical model.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Open `dashboard/index.html` in a browser for a self-contained dashboard preview.
 
 ## Tableau dashboard
 
-Connect Tableau to `outputs/race_operations_summary.csv` and create performance overview, operational efficiency, trend, and data-health views. Use the dashboard to identify consistent performers, unusually long pit stops, and track-level operational trends.
+Connect Tableau to `outputs/race_operations_summary.csv` and create performance overview, driver consistency, trend, and data-health views. The current analysis finds William Byron led the 2023–2024 subset in total points with 9,543, while Kyle Larson had the highest top-five rate among the top-five point earners at 42.3%.
 
 ## Data model
 
@@ -43,7 +43,7 @@ The warehouse follows a simple star schema: `fact_race_results` at one row per d
 
 ## Production extension
 
-For production, replace the sample extractor with an approved sports-data API, store raw responses in S3, load curated tables into Snowflake, schedule the DAG with Airflow, and publish Tableau with governed refresh. No credentials are included.
+For production, refresh the public source through an approved process, store raw responses in S3, load curated tables into Snowflake, schedule the DAG with Airflow, and publish Tableau with governed refresh. No credentials are included.
 
 See `docs/public_data_plan.md` for the official NASCAR Feed API documentation and a responsible ingestion plan.
 
