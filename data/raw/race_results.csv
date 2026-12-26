@@ -1,0 +1,17 @@
+race_id,race_date,track,track_type,driver_id,driver_name,team,starting_position,finish_position,points,pit_stop_count,avg_pit_stop_seconds,cautions_laps,scheduled_laps
+R001,2024-02-18,Daytona International Speedway,Restrictor Plate,D101,Alex Carter,Velocity Motorsports,8,3,46,5,11.8,18,200
+R001,2024-02-18,Daytona International Speedway,Restrictor Plate,D102,Jordan Lee,Summit Racing,4,7,39,6,13.1,18,200
+R001,2024-02-18,Daytona International Speedway,Restrictor Plate,D103,Taylor Morgan,Redline Autosport,15,12,28,5,12.5,18,200
+R002,2024-03-03,Phoenix Raceway,Short Track,D101,Alex Carter,Velocity Motorsports,5,2,48,4,10.9,12,312
+R002,2024-03-03,Phoenix Raceway,Short Track,D102,Jordan Lee,Summit Racing,10,9,35,5,12.8,12,312
+R002,2024-03-03,Phoenix Raceway,Short Track,D103,Taylor Morgan,Redline Autosport,3,5,42,4,11.4,12,312
+R003,2024-03-17,Atlanta Motor Speedway,Intermediate,D101,Alex Carter,Velocity Motorsports,12,16,22,6,14.2,21,260
+R003,2024-03-17,Atlanta Motor Speedway,Intermediate,D102,Jordan Lee,Summit Racing,2,1,55,5,11.2,21,260
+R003,2024-03-17,Atlanta Motor Speedway,Intermediate,D103,Taylor Morgan,Redline Autosport,7,4,44,6,12.0,21,260
+R004,2024-04-07,Martinsville Speedway,Short Track,D101,Alex Carter,Velocity Motorsports,6,6,40,7,13.5,16,500
+R004,2024-04-07,Martinsville Speedway,Short Track,D102,Jordan Lee,Summit Racing,14,18,18,7,15.7,16,500
+R004,2024-04-07,Martinsville Speedway,Short Track,D103,Taylor Morgan,Redline Autosport,1,3,46,5,10.8,16,500
+R005,2024-04-21,Talladega Superspeedway,Restrictor Plate,D101,Alex Carter,Velocity Motorsports,11,8,36,5,12.2,24,188
+R005,2024-04-21,Talladega Superspeedway,Restrictor Plate,D102,Jordan Lee,Summit Racing,6,4,44,5,11.9,24,188
+R005,2024-04-21,Talladega Superspeedway,Restrictor Plate,D103,Taylor Morgan,Redline Autosport,18,22,12,6,16.4,24,188
+
