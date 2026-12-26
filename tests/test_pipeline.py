@@ -7,10 +7,10 @@ from src.quality import validate_results
 def sample_df():
     return pd.DataFrame([{
         "race_id": "R1", "race_date": "2024-01-01", "track": "Test Track",
-        "track_type": "Short Track", "driver_id": "D1", "driver_name": "A",
-        "team": "Team A", "starting_position": 10, "finish_position": 4,
-        "points": 40, "pit_stop_count": 3, "avg_pit_stop_seconds": 11.2,
-        "cautions_laps": 10, "scheduled_laps": 100,
+        "surface_code": "P", "driver_name": "A", "team": "Team A", "car_number": "1",
+        "starting_position": 10, "finish_position": 4, "laps_completed": 100,
+        "running_status": "running", "laps_led": 10, "points": 40, "season": 2024,
+        "race_number": 1, "source_url": "https://example.com/race",
     }])
 
 
@@ -28,11 +28,12 @@ def test_quality_report_catches_duplicate_driver_race():
 def test_transform_adds_operational_metrics():
     result = transform(sample_df())
     assert result.loc[0, "position_change"] == 6
-    assert bool(result.loc[0, "operational_alert"]) is False
+    assert bool(result.loc[0, "did_not_finish"]) is False
 
 
 def test_summary_contains_business_metrics():
     summary = create_summary(transform(sample_df()))
     assert summary.loc[0, "total_points"] == 40
     assert summary.loc[0, "top_five_rate"] == 1.0
+    assert summary.loc[0, "average_position_change"] == 6.0
 
