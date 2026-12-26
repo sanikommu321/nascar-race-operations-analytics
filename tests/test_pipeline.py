@@ -33,7 +33,11 @@ def test_transform_adds_operational_metrics():
 
 def test_summary_contains_business_metrics():
     summary = create_summary(transform(sample_df()))
-    assert summary.loc[0, "total_points"] == 40
+    assert summary.empty
+
+    repeated = pd.concat([sample_df().assign(race_id=f"R{i}") for i in range(10)], ignore_index=True)
+    summary = create_summary(transform(repeated), min_races=10)
+    assert summary.loc[0, "races"] == 10
     assert summary.loc[0, "top_five_rate"] == 1.0
     assert summary.loc[0, "average_position_change"] == 6.0
 
